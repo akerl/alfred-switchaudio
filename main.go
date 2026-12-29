@@ -1,3 +1,4 @@
+// alfred-switchaudio allows automating audio device swaps via Alfred
 package main
 
 import (

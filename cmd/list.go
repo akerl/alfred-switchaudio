@@ -1,3 +1,4 @@
+// Package cmd defines the CLI structure
 package cmd
 
 import (
@@ -9,6 +10,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
+//revive:disable-next-line:line-length-limit
 var xml = "<item arg=\"%s\" uid=\"%s\"><title>%s</title><subtitle/><icon>icon.png</icon></item>\n"
 
 var listCmd = &cobra.Command{
@@ -28,13 +30,13 @@ func listRunner(cmd *cobra.Command, _ []string) error {
 		return err
 	}
 
-	devices, err := devices.AllOtherDevices(direction)
+	d, err := devices.AllOtherDevices(direction)
 	if err != nil {
 		return err
 	}
 
 	fmt.Println("<?xml version=\"1.0\"?><items>")
-	for _, device := range devices {
+	for _, device := range d {
 		uid := strings.ReplaceAll(device, " ", "_")
 		fmt.Printf(xml, device, uid, device)
 	}

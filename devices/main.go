@@ -1,3 +1,4 @@
+// Package devices defines how to interact with the device list
 package devices
 
 import (
@@ -31,7 +32,8 @@ func AllDevices(direction string) ([]string, error) {
 	return entries, nil
 }
 
-// AllOtherDevices returns all devices for a given direction except the current device
+// AllOtherDevices returns all devices for a given direction except the current
+// device
 func AllOtherDevices(direction string) ([]string, error) {
 	all, err := AllDevices(direction)
 	if err != nil {
